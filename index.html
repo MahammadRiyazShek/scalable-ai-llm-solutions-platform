@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Scalable AI/LLM Solutions Platform — Azure OpenAI · LangChain · CrewAI</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header>
+  <div class="brand"><span>🚀</span><h1>Scalable AI/LLM Solutions Platform</h1></div>
+  <div class="badge">Azure OpenAI · LangChain · CrewAI</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Enterprise-Grade AI/LLM Solutions</h2>
+    <p>Scalable AI/LLM solutions leveraging Azure OpenAI, LangChain, and CrewAI — cutting manual effort by <b>75%</b> and significantly improving team operational efficiency.</p>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><b>75%</b><span>Manual Effort Cut</span></div>
+    <div class="kpi"><b>4</b><span>AI Capabilities</span></div>
+    <div class="kpi"><b>3.2×</b><span>Throughput Gain</span></div>
+    <div class="kpi"><b>99.5%</b><span>Uptime SLA</span></div>
+  </div>
+
+  <section class="card">
+    <h2>🧰 AI Capability Suite</h2>
+    <div class="tabs">
+      <button class="tab active" onclick="showTab(0,event)">💬 Smart Chat</button>
+      <button class="tab" onclick="showTab(1,event)">📝 Document Summarizer</button>
+      <button class="tab" onclick="showTab(2,event)">🏷️ Smart Classifier</button>
+      <button class="tab" onclick="showTab(3,event)">🤖 CrewAI Workflow</button>
+    </div>
+
+    <!-- Tab 1: Smart Chat -->
+    <div class="tab-content active">
+      <p class="muted">Conversational AI assistant powered by Azure OpenAI GPT-4 + LangChain memory.</p>
+      <div class="chat" id="chat">
+        <div class="msg bot"><div class="av">🤖</div><div class="bub"><b>AI Assistant</b><br/>Hello! I'm an enterprise AI assistant. Ask me anything — I have conversational memory and can help with business questions.</div></div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendChat()"/>
+        <button class="btn primary" onclick="sendChat()">Send ➤</button>
+      </div>
+    </div>
+
+    <!-- Tab 2: Summarizer -->
+    <div class="tab-content">
+      <p class="muted">Summarize long documents, emails, meeting transcripts. Cuts manual reading effort by 75%.</p>
+      <textarea id="sumInput" rows="6" placeholder="Paste long text here...">The quarterly business review meeting was held on May 30, 2026 with attendance from product, engineering, sales, and operations leadership. Q1 revenue exceeded targets by 12%, driven primarily by enterprise contract expansions in the financial services vertical. However, customer churn ticked up 2 percentage points among SMB clients, attributed to onboarding friction. Engineering reported that the new platform migration is 78% complete, with full cutover planned for end of Q2. Sales pipeline is healthy with $14.2M in qualified opportunities, though deal velocity has slowed by 8%. The team agreed on three Q2 priorities: (1) launch the self-serve onboarding flow to reduce SMB churn, (2) complete platform migration on schedule, and (3) accelerate enterprise deal cycles through dedicated solution engineering support. Marketing will refresh positioning for the FY26 roadmap by end of June.</textarea>
+      <div class="actions">
+        <select id="sumLen">
+          <option value="short">Short (1-2 sentences)</option>
+          <option value="medium" selected>Medium (3-5 bullets)</option>
+          <option value="long">Long (paragraph)</option>
+        </select>
+        <button class="btn primary" onclick="summarize()">📄 Summarize</button>
+      </div>
+      <div id="sumOut" class="output-box"></div>
+    </div>
+
+    <!-- Tab 3: Classifier -->
+    <div class="tab-content">
+      <p class="muted">Multi-class text classifier — auto-route tickets, tag content, categorize feedback.</p>
+      <textarea id="clsInput" rows="3" placeholder="Enter text to classify...">My internet has been down since yesterday morning. I tried restarting the router but nothing works. This is unacceptable - I work from home and need immediate help!</textarea>
+      <div class="actions">
+        <select id="clsType">
+          <option value="support">Support Ticket Category</option>
+          <option value="sentiment">Sentiment Analysis</option>
+          <option value="urgency">Urgency Level</option>
+        </select>
+        <button class="btn primary" onclick="classify()">🏷️ Classify</button>
+      </div>
+      <div id="clsOut" class="output-box"></div>
+    </div>
+
+    <!-- Tab 4: CrewAI Workflow -->
+    <div class="tab-content">
+      <p class="muted">Multi-agent CrewAI workflow — specialized agents collaborate to complete complex tasks autonomously.</p>
+      <label>Business Task</label>
+      <textarea id="taskInput" rows="2">Analyze customer feedback from last quarter and recommend 3 product improvements.</textarea>
+      <button class="btn primary" onclick="runCrew()">🤖 Run CrewAI Workflow</button>
+      <div id="crewOut" class="crew-output"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🏗️ Platform Architecture</h2>
+    <div class="arch-diagram">
+      <div class="layer">
+        <h3>🎨 Application Layer</h3>
+        <div class="nodes"><span>Web UI</span><span>REST API</span><span>Slack Bot</span><span>Teams Bot</span></div>
+      </div>
+      <div class="arrow-down">▼</div>
+      <div class="layer">
+        <h3>🧠 Orchestration Layer</h3>
+        <div class="nodes"><span>LangChain</span><span>CrewAI Agents</span><span>Prompt Templates</span><span>Memory Store</span></div>
+      </div>
+      <div class="arrow-down">▼</div>
+      <div class="layer">
+        <h3>☁️ LLM Layer</h3>
+        <div class="nodes"><span>Azure OpenAI GPT-4</span><span>Azure Embeddings</span><span>Function Calling</span></div>
+      </div>
+      <div class="arrow-down">▼</div>
+      <div class="layer">
+        <h3>🗄️ Data Layer</h3>
+        <div class="nodes"><span>FAISS</span><span>Azure Cosmos DB</span><span>Azure Blob</span><span>Redis Cache</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📈 Impact Metrics</h2>
+    <table class="metrics-table">
+      <thead><tr><th>Workflow</th><th>Before (Manual)</th><th>After (AI Automated)</th><th>Reduction</th></tr></thead>
+      <tbody>
+        <tr><td>Document Review</td><td>4 hrs / doc</td><td>15 min / doc</td><td><b>94%</b></td></tr>
+        <tr><td>Customer Ticket Triage</td><td>8 min / ticket</td><td>30 sec / ticket</td><td><b>94%</b></td></tr>
+        <tr><td>Meeting Summary</td><td>45 min / meeting</td><td>3 min / meeting</td><td><b>93%</b></td></tr>
+        <tr><td>Knowledge Base Search</td><td>20 min / query</td><td>1 min / query</td><td><b>95%</b></td></tr>
+        <tr><td>Weekly Report Generation</td><td>6 hrs / week</td><td>45 min / week</td><td><b>88%</b></td></tr>
+        <tr><td colspan="3"><b>Overall Team Manual Effort</b></td><td><b>75% ⬇</b></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>© 2026 Scalable AI/LLM Platform · Azure OpenAI + LangChain + CrewAI · 75% manual effort reduction</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
